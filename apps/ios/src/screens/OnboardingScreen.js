@@ -28,6 +28,11 @@ const FEATURES = [
     titulo: "Sin cuenta, sin internet",
     desc: "Todo se guarda en tu iPhone. No hace falta registrarse ni estar conectado.",
   },
+  {
+    icono: "↗",
+    titulo: "Backup de tus datos",
+    desc: "Exportá tu historial como archivo JSON desde Progreso. Importalo cuando quieras para no perder nada.",
+  },
 ];
 
 function PasoUno({ onSiguiente }) {

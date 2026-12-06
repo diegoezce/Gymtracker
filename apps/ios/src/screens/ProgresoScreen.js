@@ -5,7 +5,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as DocumentPicker from "expo-document-picker";
-import * as FileSystem from "expo-file-system";
+import * as FileSystem from "expo-file-system/legacy";
 import { fmt, fechaCorta, diasDesdeStr } from "@gymtracker/core/utils/format";
 import { contarSesiones } from "@gymtracker/core/domain/inicio";
 import { useApp } from "../context/AppContext";
@@ -60,7 +60,10 @@ export function ProgresoScreen({ navigation }) {
   const exportarDatos = async () => {
     try {
       const json = JSON.stringify({ version: 1, exportado: new Date().toISOString(), dias }, null, 2);
-      await Share.share({ message: json, title: "IronWorks - mis datos" });
+      const ts = new Date().toISOString().slice(0, 19).replace(/:/g, "-");
+      const path = FileSystem.cacheDirectory + `ironworks-backup-${ts}.json`;
+      await FileSystem.writeAsStringAsync(path, json, { encoding: FileSystem.EncodingType.UTF8 });
+      await Share.share({ url: path, title: "IronWorks - mis datos" });
     } catch {
       Alert.alert("Error", "No se pudo exportar los datos.");
     }
@@ -68,7 +71,7 @@ export function ProgresoScreen({ navigation }) {
 
   const importarDatos = async () => {
     try {
-      const result = await DocumentPicker.getDocumentAsync({ type: "application/json", copyToCacheDirectory: true });
+      const result = await DocumentPicker.getDocumentAsync({ type: "*/*", copyToCacheDirectory: true });
       if (result.canceled) return;
       const contenido = await FileSystem.readAsStringAsync(result.assets[0].uri);
       const datos = JSON.parse(contenido);
@@ -76,9 +79,12 @@ export function ProgresoScreen({ navigation }) {
         Alert.alert("Archivo inválido", "El archivo no tiene el formato correcto.");
         return;
       }
+      const fechaBackup = datos.exportado
+        ? new Date(datos.exportado).toLocaleDateString("es-AR")
+        : "fecha desconocida";
       Alert.alert(
         "Importar datos",
-        `Se van a reemplazar tus datos actuales con el backup del ${new Date(datos.exportado).toLocaleDateString("es-AR")}. ¿Continuar?`,
+        `Se van a reemplazar tus datos actuales con el backup del ${fechaBackup}. ¿Continuar?`,
         [
           { text: "Cancelar", style: "cancel" },
           { text: "Importar", style: "destructive", onPress: () => importarDiasDesdeBackup(datos.dias) },

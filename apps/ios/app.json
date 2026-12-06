@@ -2,7 +2,7 @@
   "expo": {
     "name": "IronWorks: Gym Tracker",
     "slug": "gymtracker",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "icon": "./assets/icon.png",
@@ -14,7 +14,7 @@
     "ios": {
       "bundleIdentifier": "me.sparkio.gymtracker",
       "supportsTablet": false,
-      "buildNumber": "6",
+      "buildNumber": "17",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }

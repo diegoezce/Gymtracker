@@ -238,7 +238,7 @@ const m = StyleSheet.create({
 });
 
 export function AjustesScreen({ navigation }) {
-  const { dias, actualizarEjercicio, agregarEjercicioADia, eliminarEjercicioDeApp } = useApp();
+  const { dias, actualizarEjercicio, agregarEjercicioADia, eliminarEjercicioDeApp, resetOnboarding } = useApp();
   const [ejEditando, setEjEditando] = useState(null);
   const [diaAgregando, setDiaAgregando] = useState(null);
 
@@ -309,6 +309,17 @@ export function AjustesScreen({ navigation }) {
             </View>
           </View>
         ))}
+
+        <View style={s.proximamente}>
+          <Text style={s.proximamenteTitulo}>PRÓXIMAMENTE</Text>
+          {[
+            "Sync con iCloud y Google Drive",
+            "Estadísticas avanzadas",
+            "Consejos de entrenamiento",
+          ].map((item) => (
+            <Text key={item} style={s.proximamenteItem}>· {item}</Text>
+          ))}
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -334,4 +345,14 @@ const s = StyleSheet.create({
   },
   ejNombre: { fontSize: 15, fontWeight: "600", color: C.hueso, flex: 1 },
   ejSpec: { fontFamily: MONO, fontSize: 13, color: C.sodio, flexShrink: 0 },
+  proximamente: {
+    marginTop: 40, borderTopWidth: 1, borderTopColor: C.linea, paddingTop: 24,
+  },
+  proximamenteTitulo: {
+    fontFamily: MONO, fontSize: 10, color: C.gris, letterSpacing: 1.5,
+    textTransform: "uppercase", marginBottom: 12,
+  },
+  proximamenteItem: {
+    fontFamily: MONO, fontSize: 13, color: C.gris, marginBottom: 8, lineHeight: 20,
+  },
 });

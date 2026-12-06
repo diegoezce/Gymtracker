@@ -339,6 +339,11 @@ export function AppProvider({ children }) {
     storage.set(CLAVE_ONBOARDING, "done").catch(() => {});
   };
 
+  const resetOnboarding = () => {
+    setOnboardingDone(false);
+    storage.set(CLAVE_ONBOARDING, "").catch(() => {});
+  };
+
   // Cierra el ejercicio actual con las series que ya se tienen (sin agregar una nueva)
   const terminarEjercicioActual = (onDone) => {
     const ej = getEj();
@@ -361,6 +366,7 @@ export function AppProvider({ children }) {
         cargando,
         onboardingDone,
         completarOnboarding,
+        resetOnboarding,
         dias,
         sesion,
         sesionPausada,

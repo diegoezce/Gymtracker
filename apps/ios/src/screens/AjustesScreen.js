@@ -238,7 +238,7 @@ const m = StyleSheet.create({
 });
 
 export function AjustesScreen({ navigation }) {
-  const { dias, actualizarEjercicio, agregarEjercicioADia, eliminarEjercicioDeApp, resetOnboarding } = useApp();
+  const { dias, actualizarEjercicio, actualizarDia, agregarEjercicioADia, eliminarEjercicioDeApp, resetOnboarding } = useApp();
   const [ejEditando, setEjEditando] = useState(null);
   const [diaAgregando, setDiaAgregando] = useState(null);
 
@@ -284,6 +284,14 @@ export function AjustesScreen({ navigation }) {
           <View key={dia.id} style={{ marginTop: 20 }}>
             <View style={s.diaHead}>
               <Text style={s.diaNombre}>{dia.nombre}</Text>
+              <TouchableOpacity
+                onPress={() => actualizarDia(dia.id, { opcional: !dia.opcional })}
+                hitSlop={12}
+              >
+                <Text style={[s.opcionalBtn, dia.opcional && s.opcionalBtnActivo]}>
+                  {dia.opcional ? "OPCIONAL" : "ROTACIÓN"}
+                </Text>
+              </TouchableOpacity>
               <TouchableOpacity onPress={() => setDiaAgregando(dia.id)} hitSlop={12}>
                 <Text style={s.agregarBtn}>+ Agregar</Text>
               </TouchableOpacity>
@@ -338,6 +346,8 @@ const s = StyleSheet.create({
   diaHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   diaNombre: { fontFamily: MONO, fontSize: 11, color: C.gris, letterSpacing: 1, textTransform: "uppercase" },
   agregarBtn: { fontFamily: MONO, fontSize: 12, color: C.sodio },
+  opcionalBtn: { fontFamily: MONO, fontSize: 10, color: C.sodio, letterSpacing: 1 },
+  opcionalBtnActivo: { color: C.gris },
   ejCard: {
     backgroundColor: C.sup, borderWidth: 1, borderColor: C.linea,
     borderRadius: 4, padding: 14,

@@ -16,7 +16,9 @@ export function ultimaVezDia(dias, dia) {
  */
 export function sugerirDia(dias) {
   if (!dias?.length) return null;
-  return [...dias].sort((a, b) => {
+  const candidatos = dias.filter((d) => !d.opcional);
+  const pool = candidatos.length ? candidatos : dias;
+  return [...pool].sort((a, b) => {
     const fa = ultimaVezDia(dias, a);
     const fb = ultimaVezDia(dias, b);
     if (!fa && !fb) return 0;

@@ -1694,6 +1694,13 @@ export function Ajustes({ dias, setDias, agregarEjercicioADia, traerHistorialDeH
                   {d.ejercicios.length} ejercicio{d.ejercicios.length !== 1 ? "s" : ""}
                 </span>
               )}
+              <button
+                onClick={() => setDias(dias.map((x) => (x.id === d.id ? { ...x, opcional: !x.opcional } : x)))}
+                title={d.opcional ? "Día opcional (no entra en la rotación)" : "Día obligatorio"}
+                style={{ background: "none", border: "none", cursor: "pointer", fontFamily: MONO, fontSize: 11, color: d.opcional ? C.gris : C.sodio, flexShrink: 0, padding: "2px 4px" }}
+              >
+                {d.opcional ? "OPCIONAL" : "ROTACIÓN"}
+              </button>
               {dias.length > 1 && (
                 <button onClick={() => intentarQuitarDia(d.id)} style={QUITAR_DIA_BTN}>×</button>
               )}

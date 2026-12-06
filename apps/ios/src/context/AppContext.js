@@ -334,6 +334,10 @@ export function AppProvider({ children }) {
     setDias((prev) => prev.map((d) => d.id === diaId ? { ...d, ejercicios: d.ejercicios.filter((e) => e.id !== ejId) } : d));
   };
 
+  const actualizarDia = (diaId, cambios) => {
+    setDias((prev) => prev.map((d) => d.id === diaId ? { ...d, ...cambios } : d));
+  };
+
   const completarOnboarding = () => {
     setOnboardingDone(true);
     storage.set(CLAVE_ONBOARDING, "done").catch(() => {});
@@ -392,6 +396,7 @@ export function AppProvider({ children }) {
         terminarEjercicioActual,
         importarDiasDesdeBackup,
         actualizarEjercicio,
+        actualizarDia,
         agregarEjercicioADia,
         eliminarEjercicioDeApp,
         setSesion,

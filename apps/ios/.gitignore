@@ -2,6 +2,8 @@ node_modules/
 .expo/
 dist/
 web-build/
+ios/
+.DS_Store
 *.jks
 *.p8
 *.p12

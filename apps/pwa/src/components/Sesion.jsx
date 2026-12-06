@@ -313,6 +313,7 @@ export function Sesion({ dia, ej, sesion, setSesion, guardarSerie, guardarSerieT
 
   const [editandoIdx, setEditandoIdx] = useState(null);
   const [modalTecnica, setModalTecnica] = useState(false);
+  const [pesoInputStr, setPesoInputStr] = useState(null);
   const tieneTecnica = ej.tecnica?.trim() || tieneImagen(ej);
 
   const editarSerie = (i, campo, valor) => setSesion(editarSerieEnSesion(sesion, i, campo, valor));
@@ -407,9 +408,19 @@ export function Sesion({ dia, ej, sesion, setSesion, guardarSerie, guardarSerieT
           {!esTiempo && (
             <div style={{ margin: "28px 0 8px", border: `1px solid ${C.linea}`, borderRadius: 4, overflow: "hidden", background: C.sup }}>
               <div style={{ padding: "22px 0 14px", textAlign: "center" }}>
-                <div style={{ fontFamily: MONO, fontSize: 76, fontWeight: 700, letterSpacing: "-0.04em", color: C.sodio, lineHeight: 1 }}>
-                  {fmt(sesion.pesoActual)}
-                </div>
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  value={pesoInputStr !== null ? pesoInputStr : fmt(sesion.pesoActual)}
+                  onFocus={(e) => { setPesoInputStr(fmt(sesion.pesoActual)); e.target.select(); }}
+                  onChange={(e) => setPesoInputStr(e.target.value)}
+                  onBlur={() => {
+                    const v = parseFloat(pesoInputStr?.replace(",", "."));
+                    if (!isNaN(v) && v >= 0) setSesion({ ...sesion, pesoActual: Math.round(v * 100) / 100 });
+                    setPesoInputStr(null);
+                  }}
+                  style={{ fontFamily: MONO, fontSize: 76, fontWeight: 700, letterSpacing: "-0.04em", color: C.sodio, lineHeight: 1, background: "transparent", border: "none", outline: "none", textAlign: "center", width: "100%", padding: 0, cursor: "text" }}
+                />
                 <div style={{ marginTop: 6 }}><Etiqueta>kilos</Etiqueta></div>
               </div>
               <div style={{ display: "flex", borderTop: `1px solid ${C.linea}` }}>

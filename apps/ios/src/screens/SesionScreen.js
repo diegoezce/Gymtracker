@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  View, Text, TouchableOpacity, ScrollView,
+  View, Text, TextInput, TouchableOpacity, ScrollView,
   StyleSheet,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -278,6 +278,7 @@ export function SesionScreen({ navigation, route }) {
   };
 
   const [editandoIdx, setEditandoIdx] = useState(null);
+  const [pesoInputStr, setPesoInputStr] = useState(null);
 
   const goBack = () => {
     volverAlMenu(timerFin);
@@ -350,7 +351,20 @@ export function SesionScreen({ navigation, route }) {
         {!esTiempo && (
           <View style={ss.pesoCard}>
             <View style={ss.pesoCentro}>
-              <Text style={ss.pesoNum}>{fmt(sesion.pesoActual)}</Text>
+              <TextInput
+                style={ss.pesoNum}
+                value={pesoInputStr !== null ? pesoInputStr : fmt(sesion.pesoActual)}
+                keyboardType="decimal-pad"
+                returnKeyType="done"
+                selectTextOnFocus
+                onFocus={() => setPesoInputStr(fmt(sesion.pesoActual))}
+                onChangeText={(t) => setPesoInputStr(t)}
+                onBlur={() => {
+                  const v = parseFloat(pesoInputStr?.replace(",", "."));
+                  if (!isNaN(v) && v >= 0) ctx.setSesion({ ...sesion, pesoActual: Math.round(v * 100) / 100 });
+                  setPesoInputStr(null);
+                }}
+              />
               <Text style={ss.ejEtiqueta}>KILOS</Text>
             </View>
             <View style={ss.pesoRow}>
